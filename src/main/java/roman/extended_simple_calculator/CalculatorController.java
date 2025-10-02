@@ -38,7 +38,6 @@ public class CalculatorController {
     @FXML
     private Button comma;
 
-    @FXML
     private Button previousOperator;
 
     @FXML
@@ -143,21 +142,26 @@ public class CalculatorController {
         else if(event.getSource() == sub){
             if (!s.equals("")){
                 value.setText(value.getText() + " - ");
-                previousOperator = add;
+                previousOperator = sub;
             }
         }
         else if(event.getSource() == mul){
             if (!s.equals("")){
                 value.setText(value.getText() + " * ");
-                previousOperator = add;
+                previousOperator = mul;
             }
         }
         else if (event.getSource() == div) {
             if (!s.equals("")){
                 value.setText(value.getText() + " / ");
-                previousOperator = add;
+                previousOperator = div;
             }
         }
+    }
+
+    @FXML
+    private void putDot(){
+        value.setText(value.getText() + ".");
     }
 
     @FXML

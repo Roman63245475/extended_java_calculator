@@ -1,5 +1,7 @@
 package roman.extended_simple_calculator;
 
+import javafx.fxml.FXML;
+
 import java.util.ArrayList;
 
 public class CalculatorModel {
@@ -43,29 +45,52 @@ public class CalculatorModel {
     public String percentage(String row){
         String operation = "";
         String[] lst;
-        if (row.contains("+")){
+        if (row.contains(" + ")){
             operation = " \\+ ";
             lst = row.split(operation);
-            double b = (Double.parseDouble(lst[0]) / 100) * Double.parseDouble(lst[lst.length-1]);
-            return lst[0] + " + " + String.valueOf(b);
+            double a = parsingStrings(lst[0]);
+            double b = parsingStrings(lst[1]);
+            double c = (a / 100) * b;
+            if (c < 0){
+                String last = "(" + c + ")";
+                return a + " + " + last;
+            }
+            return a + " + " + c;
         }
-        else if (row.contains("-")) {
+        else if (row.contains(" - ")) {
             operation = " - ";
             lst = row.split(operation);
-            double b = (Double.parseDouble(lst[0]) / 100) * Double.parseDouble(lst[lst.length-1]);
-            return lst[0] + " - " + String.valueOf(b);
+            double a = parsingStrings(lst[0]);
+            double b = parsingStrings(lst[1]);
+            double c = (a / 100) * b;
+            if (c < 0){
+                String last = "(" + c + ")";
+                return a + " - " + last;
+            }
+            return a + " - " + c;
         }
-        else if (row.contains("*")) {
+        else if (row.contains(" * ")) {
             operation = " \\* ";
             lst = row.split(operation);
-            double b = (Double.parseDouble(lst[0]) / 100) * Double.parseDouble(lst[lst.length-1]);
-            return lst[0] + " * " + String.valueOf(b);
+            double a = parsingStrings(lst[0]);
+            double b = parsingStrings(lst[1]);
+            double c = (a / 100) * b;
+            if (c < 0){
+                String last = "(" + c + ")";
+                return a + " * " + last;
+            }
+            return a + " * " + c;
         }
-        else if (row.contains("/")) {
+        else if (row.contains(" / ")) {
             operation = " / ";
             lst = row.split(operation);
-            double b = (Double.parseDouble(lst[0]) / 100) * Double.parseDouble(lst[lst.length-1]);
-            return lst[0] + " / " + String.valueOf(b);
+            double a = parsingStrings(lst[0]);
+            double b = parsingStrings(lst[1]);
+            double c = (a / 100) * b;if (c < 0){
+                String last = "(" + c + ")";
+                return a + " / " + last;
+            }
+            return a + " / " + c;
         }
         else {
             double res = Double.parseDouble(row) / 100;
@@ -77,25 +102,25 @@ public class CalculatorModel {
     public String reversedNumber(String row){
         String operation;
         String[] lst;
-        if (row.contains("+")){
+        if (row.contains(" + ")){
             operation = " \\+ ";
             lst = row.split(operation);
             double b = (Double.parseDouble(lst[lst.length -1]) * -1);
             return lst[0] + " + " + "(" + String.valueOf(b)+ ")";
         }
-        else if (row.contains("-")) {
+        else if (row.contains(" - ")) {
             operation = " - ";
             lst = row.split(operation);
             double b = (Double.parseDouble(lst[lst.length -1]) * -1);
             return lst[0] + " - " + "(" + String.valueOf(b)+ ")";
         }
-        else if (row.contains("*")) {
+        else if (row.contains(" * ")) {
             operation = " \\* ";
             lst = row.split(operation);
             double b = (Double.parseDouble(lst[lst.length -1]) * -1);
             return lst[0] + " * " + "(" + String.valueOf(b)+ ")";
         }
-        else if (row.contains("/")) {
+        else if (row.contains(" / ")) {
             operation = " / ";
             lst = row.split(operation);
             double b = (Double.parseDouble(lst[lst.length -1]) * -1);
@@ -106,4 +131,6 @@ public class CalculatorModel {
             return String.valueOf(res);
         }
     }
+
+
 }
