@@ -18,13 +18,13 @@
       </HBox>
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="25.0">
          <children>
-            <Button fx:id="clean" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" text="C">
+            <Button fx:id="clean" mnemonicParsing="false" onAction="#cleanText" prefHeight="50.0" prefWidth="50.0" text="C">
                <HBox.margin>
                   <Insets />
                </HBox.margin>
             </Button>
-            <Button fx:id="plusMinus" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" text="±" />
-            <Button fx:id="onePercent" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" text="\%" />
+            <Button fx:id="plusMinus" mnemonicParsing="false" onAction="#specificOperation" prefHeight="50.0" prefWidth="50.0" text="±" />
+            <Button fx:id="onePercent" mnemonicParsing="false" onAction="#specificOperation" prefHeight="50.0" prefWidth="50.0" text="\%" />
             <Button fx:id="div" mnemonicParsing="false" onAction="#handleAction" prefHeight="50.0" prefWidth="50.0" text="/" />
          </children>
          <VBox.margin>
@@ -71,7 +71,7 @@
       <HBox prefHeight="100.0" prefWidth="200.0" spacing="25.0">
          <children>
             <Button fx:id="zero" mnemonicParsing="false" onAction="#addNumber" prefHeight="50.0" prefWidth="50.0" text="0" />
-            <Button fx:id="comma" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" text="," />
+            <Button fx:id="comma" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" text="." />
             <Button fx:id="calculate" mnemonicParsing="false" onAction="#calculate" prefHeight="50.0" prefWidth="115.0" text="=" />
          </children>
          <VBox.margin>

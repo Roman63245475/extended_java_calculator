@@ -109,25 +109,54 @@ public class CalculatorController {
         }
     }
 
+    @FXML
+    private void cleanText(){
+        value.setText("");
+    }
+
+    @FXML
+    private void specificOperation(ActionEvent event) {
+        if (event.getSource() == onePercent) {
+            value.setText(cm.percentage(value.getText()));
+        }
+        else {
+            value.setText(cm.reversedNumber(value.getText()));
+        }
+    }
+
+//    @FXML
+//    private void plusMinus() {
+//        cm.reversedNumber(value.getText());
+//    }
+
 
 
     @FXML
     private void handleAction (ActionEvent event){
+        String s = value.getText();
         if (event.getSource() == add){
-            value.setText(value.getText() + " + ");
-            previousOperator = add;
+            if (!s.equals("")){
+                value.setText(value.getText() + " + ");
+                previousOperator = add;
+            }
         }
         else if(event.getSource() == sub){
-            value.setText(value.getText() + " - ");
-            previousOperator = sub;
+            if (!s.equals("")){
+                value.setText(value.getText() + " - ");
+                previousOperator = add;
+            }
         }
         else if(event.getSource() == mul){
-            value.setText(value.getText() + " * ");
-            previousOperator = mul;
+            if (!s.equals("")){
+                value.setText(value.getText() + " * ");
+                previousOperator = add;
+            }
         }
         else if (event.getSource() == div) {
-            value.setText(value.getText() + " / ");
-            previousOperator = div;
+            if (!s.equals("")){
+                value.setText(value.getText() + " / ");
+                previousOperator = add;
+            }
         }
     }
 
